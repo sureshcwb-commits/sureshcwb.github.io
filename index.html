@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Maharashtra Services Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background: #f4f7fb;
+            color: #333
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: .9
+        }
+
+        .container {
+            padding: 25px;
+            max-width: 1100px;
+            margin: auto
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            width: 100%
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+            transition: .2s
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .12)
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #1e40af
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #1d4ed8
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            color: #666
+        }
+
+        .top-btn {
+            position: absolute;
+            top: 15px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer
+        }
+
+        .admin-btn {
+            right: 20px;
+            background: #2563eb
+        }
+
+        .user-btn {
+            right: 120px;
+            background: #059669
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .5);
+            align-items: center;
+            justify-content: center
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 320px;
+            max-height: 90vh;
+            overflow: auto
+        }
+
+        .dashboard {
+            display: none
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: white;
+            display: inline-block;
+            margin-top: 5px
+        }
+
+        .pending {
+            background: #f59e0b
+        }
+
+        .progress {
+            background: #3b82f6
+        }
+
+        .done {
+            background: #16a34a
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Maharashtra Services Portal</h1>
+        <p>Single platform for all official government links</p>
+
+        <div id="userMenu" style="position:absolute;top:15px;right:120px;display:none">
+            <button class="top-btn user-btn" style="position:static" onclick="toggleMenu()">Profile ▾</button>
+            <div id="dropdown"
+                style="display:none;background:white;color:black;position:absolute;right:0;margin-top:5px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.15);overflow:hidden">
+                <div id="profileName" style="padding:10px 15px;border-bottom:1px solid #eee;font-size:13px"></div>
+                <a href="#" onclick="logoutUser()"
+                    style="display:block;padding:10px 15px;text-decoration:none;color:#dc2626">Logout</a>
+            </div>
+        </div>
+
+        <button id="userBtn" class="top-btn user-btn" onclick="openUserLogin()">User Login</button>
+        <button id="adminBtn" class="top-btn admin-btn" onclick="openAdminLogin()">Admin</button>
+    </header>
+
+    <div class="container">
+
+        <div class="controls">
+            <input type="text" id="search" placeholder="Search certificates or services...">
+            <select id="filter">
+                <option value="all">All Categories</option>
+                <option value="portal">Portals</option>
+                <option value="education">Education</option>
+                <option value="land">Land Records</option>
+                <option value="scheme">Schemes</option>
+            </select>
+        </div>
+
+        <div class="grid" id="grid">
+            <div class="card" data-category="portal">
+                <h3>Main Service Portal</h3>
+                <p>Certificates & documents</p><a class="btn" target="_blank"
+                    href="https://aaplesarkar.mahaonline.gov.in">Open</a>
+            </div>
+            <div class="card" data-category="education">
+                <h3>Marksheets</h3>
+                <p>Verify SSC/HSC</p><a class="btn" target="_blank"
+                    href="https://www.boardmarksheet.maharashtra.gov.in/emarksheet/">Open</a>
+            </div>
+            <div class="card" data-category="land">
+                <h3>Land Records</h3>
+                <p>7/12 extract</p><a class="btn" target="_blank" href="https://bhulekh.mahabhumi.gov.in">Open</a>
+            </div>
+            <div class="card" data-category="portal">
+                <h3>Aadhaar</h3>
+                <p>UIDAI services</p><a class="btn" target="_blank" href="https://uidai.gov.in">Open</a>
+            </div>
+            <div class="card" data-category="portal">
+                <h3>Parivahan</h3>
+                <p>Licence & vehicle</p><a class="btn" target="_blank" href="https://parivahan.gov.in">Open</a>
+            </div>
+            <div class="card" data-category="portal">
+                <h3>EPFO</h3>
+                <p>PF services</p><a class="btn" target="_blank" href="https://www.epfindia.gov.in">Open</a>
+            </div>
+            <div class="card" data-category="scheme">
+                <h3>Maha Food</h3>
+                <p>Ration card services</p>
+                <a class="btn" target="_blank" href="https://mahafood.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="portal">
+                <h3>MahaVitaran</h3>
+                <p>Electricity bill & connection</p>
+                <a class="btn" target="_blank" href="https://www.mahadiscom.in">Open</a>
+            </div>
+
+            <div class="card" data-category="portal">
+                <h3>RTI Maharashtra</h3>
+                <p>File RTI online</p>
+                <a class="btn" target="_blank" href="https://rtionline.maharashtra.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="portal">
+                <h3>Maharashtra Police</h3>
+                <p>Complaints & verification</p>
+                <a class="btn" target="_blank" href="https://www.mahapolice.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="education">
+                <h3>MPSC</h3>
+                <p>Government job exams</p>
+                <a class="btn" target="_blank" href="https://mpsc.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="land">
+                <h3>Registration & Stamps</h3>
+                <p>Property registration</p>
+                <a class="btn" target="_blank" href="https://igrmaharashtra.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="portal">
+                <h3>Election Commission</h3>
+                <p>Voter ID services</p>
+                <a class="btn" target="_blank" href="https://voterportal.eci.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="portal">
+                <h3>BMC Mumbai</h3>
+                <p>Municipal services</p>
+                <a class="btn" target="_blank" href="https://portal.mcgm.gov.in">Open</a>
+            </div>
+
+            <div class="card" data-category="portal">
+                <h3>India Govt Portal</h3>
+                <p>All central services</p>
+                <a class="btn" target="_blank" href="https://www.india.gov.in">Open</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container dashboard" id="userDash">
+        <h2>User Dashboard</h2>
+        <div id="profileBox" style="background:white;padding:15px;border-radius:10px;margin-bottom:15px;display:none">
+        </div>
+        <div id="apps"></div>
+        <button class="btn" onclick="addDemoApp()">+ Add Demo Application</button>
+    </div>
+
+    <div class="container" id="statsBar" style="text-align:center;color:#1e40af"></div>
+
+    <!-- USER LOGIN -->
+    <div id="userLogin" class="modal">
+        <div class="box">
+            <h3>User Login</h3>
+            <input id="uEmail" placeholder="Email"><br><br>
+            <input id="uPass" type="password" placeholder="Password"><br><br>
+            <button class="btn" onclick="loginUser()">Login</button>
+            <button class="btn" style="background: #4285F4;" id="googleLoginBtn">Login with Google</button>
+            <button class="btn" onclick="closeUserLogin()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin" class="modal">
+        <div class="box">
+            <h3>Admin Login</h3>
+            <input id="adminUser" placeholder="Username"><br><br>
+            <input id="adminPass" type="password" placeholder="Password"><br><br>
+            <button class="btn" onclick="loginAdmin()">Login</button>
+            <button class="btn" onclick="closeAdminLogin()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="modal">
+        <div class="box">
+            <h3>Add Service</h3>
+            <input id="title" placeholder="Title"><br><br>
+            <input id="link" placeholder="URL"><br><br>
+            <select id="cat">
+                <option value="portal">Portal</option>
+                <option value="education">Education</option>
+                <option value="land">Land</option>
+                <option value="scheme">Scheme</option>
+            </select><br><br>
+            <button class="btn" onclick="addCard()">Add</button>
+            <button class="btn" onclick="closeAdmin()">Close</button>
+        </div>
+    </div>
+
+    <footer>© 2026 Maharashtra Citizen Portal</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const search = document.getElementById('search');
+            const filter = document.getElementById('filter');
+            const stats = document.getElementById('statsBar');
+            const apps = document.getElementById('apps');
+
+            function update() {
+                let text = search.value.toLowerCase();
+                let cat = filter.value;
+                let visible = 0;
+
+                document.querySelectorAll('.card').forEach(card => {
+                    let show = card.innerText.toLowerCase().includes(text) &&
+                        (cat === 'all' || card.dataset.category === cat);
+                    card.style.display = show ? 'block' : 'none';
+                    if (show) visible++;
+                });
+
+                stats.textContent = "Showing " + visible + " services";
+            }
+
+            search.oninput = update;
+            filter.onchange = update;
+            update();
+
+            /* SESSION CHECK */
+            const savedUser = localStorage.getItem('portalUser');
+            if (savedUser) {
+                showLoggedIn(savedUser);
+            }
+
+            /* USER LOGIN */
+            window.openUserLogin = () => userLogin.style.display = 'flex';
+            window.closeUserLogin = () => userLogin.style.display = 'none';
+
+            window.loginUser = () => {
+                if (!uEmail.value || !uPass.value) return alert('Enter login');
+                const email = uEmail.value;
+                localStorage.setItem('portalUser', email);
+                closeUserLogin();
+                showLoggedIn(email);
+            };
+
+            function showLoggedIn(email) {
+                document.getElementById('userDash').style.display = 'block';
+                showProfile(email);
+                document.getElementById('adminBtn').style.display = 'none';
+                document.getElementById('userBtn').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'block';
+                document.getElementById('profileName').textContent = email;
+            }
+
+            /* DASHBOARD DEMO TRACKER */
+            window.addDemoApp = () => {
+                let statuses = ['pending', 'progress', 'done'];
+                let s = statuses[Math.floor(Math.random() * 3)];
+                let div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `<h3>Application #${Math.floor(Math.random() * 9999)}</h3>
+<p>Certificate Request</p>
+<span class="status ${s}">${s.toUpperCase()}</span>`;
+                apps.appendChild(div);
+            };
+
+            /* ADMIN */
+            window.openAdminLogin = () => adminLogin.style.display = 'flex';
+            window.closeAdminLogin = () => adminLogin.style.display = 'none';
+
+            window.loginAdmin = () => {
+                if (adminUser.value === 'admin' && adminPass.value === '1234') {
+                    closeAdminLogin();
+                    adminPanel.style.display = 'flex';
+                } else alert('Invalid');
+            };
+
+            window.closeAdmin = () => adminPanel.style.display = 'none';
+
+            window.addCard = () => {
+                let t = title.value.trim();
+                let l = link.value.trim();
+                let c = cat.value;
+                if (!t || !l) return alert('Enter details');
+
+                let div = document.createElement('div');
+                div.className = 'card';
+                div.dataset.category = c;
+                div.innerHTML = `<h3>${t}</h3><p>User added</p><a class="btn" target="_blank" href="${l}">Open</a>`;
+
+                document.getElementById('grid').appendChild(div);
+                closeAdmin();
+                update();
+            };
+
+            /* PROFILE */
+            function showProfile(email) {
+                const box = document.getElementById('profileBox');
+                box.style.display = 'block';
+                box.innerHTML = `<b>Logged in as:</b> ${email}`;
+            }
+
+            window.toggleMenu = () => {
+                const d = document.getElementById('dropdown');
+                d.style.display = d.style.display === 'block' ? 'none' : 'block';
+            };
+
+            window.logoutUser = () => {
+                localStorage.removeItem('portalUser');
+                location.reload();
+            };
+
+        });
+    </script>
+
+    <!-- FIREBASE MODULE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD1Wiibe-H4PWd2JH6YZdqnYheQMniRN24",
+            authDomain: "weblinks-60ff5.firebaseapp.com",
+            databaseURL: "https://weblinks-60ff5-default-rtdb.firebaseio.com",
+            projectId: "weblinks-60ff5",
+            storageBucket: "weblinks-60ff5.firebasestorage.app",
+            messagingSenderId: "103093966108",
+            appId: "1:103093966108:web:5407a6fd20080840b5d6d9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+        const provider = new GoogleAuthProvider();
+
+        window.loginWithGoogle = async () => {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                localStorage.setItem('portalUser', user.displayName || user.email);
+
+                // Close login modal if open
+                if (window.closeUserLogin) window.closeUserLogin();
+
+                location.reload();
+            } catch (error) {
+                console.error("Google Login failed:", error.code, error.message);
+
+                let msg = "Google Login failed.";
+                if (error.code === 'auth/unauthorized-domain') {
+                    msg = "❌ Unauthorized Domain Error!\n\nThis file is opened from your local computer (file://) which Google does not allow.\n\nFIX: Go to Firebase Console → Authentication → Settings → Authorized Domains → Add 'localhost'.\nThen open this file using a local web server (e.g. run: npx serve . and open http://localhost:3000).";
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    msg = "❌ Google Sign-In is not enabled!\n\nFIX: Go to Firebase Console → Authentication → Sign-in method → Enable 'Google'.";
+                } else if (error.code === 'auth/popup-blocked') {
+                    msg = "❌ Popup was blocked by the browser.\n\nFIX: Allow popups for this page in your browser settings.";
+                } else if (error.code === 'auth/popup-closed-by-user') {
+                    msg = "Login cancelled. Please try again.";
+                } else if (error.message && error.message.includes('action')) {
+                    msg = "❌ Google 'Action Required' Error!\n\nYour Google Cloud OAuth consent screen needs to be configured:\n\n1. Go to: console.cloud.google.com\n2. Select project 'weblinks-60ff5'\n3. Go to APIs & Services → OAuth consent screen\n4. Fill in App name, support email, and developer email\n5. Under 'Test users', add your Google account email\n6. Save and try again.";
+                } else {
+                    msg = "Google Login failed: " + error.message;
+                }
+                alert(msg);
+            }
+        };
+
+        // Attach listener to button
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'googleLoginBtn') {
+                window.loginWithGoogle();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
