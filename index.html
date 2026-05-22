@@ -5,107 +5,168 @@
     <meta charset="UTF-8">
     <title>Maharashtra Services Portal</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --secondary: #059669;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --card-bg: #ffffff;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: 'Inter', sans-serif;
             margin: 0;
-            background: #f4f7fb;
-            color: #333
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
         }
 
         header {
-            background: #1e3a8a;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
             color: white;
-            padding: 20px;
+            padding: 40px 20px;
             text-align: center;
-            position: relative
+            position: relative;
+            box-shadow: var(--shadow);
         }
 
         header h1 {
             margin: 0;
-            font-size: 28px
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
         }
 
         header p {
-            margin: 5px 0 0;
-            font-size: 14px;
-            opacity: .9
+            margin: 10px 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 400;
         }
 
         .container {
-            padding: 25px;
-            max-width: 1100px;
-            margin: auto
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
         }
 
         .controls {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-            justify-content: center
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
         }
 
         input,
         select {
-            padding: 10px;
+            padding: 12px 16px;
             border-radius: 8px;
-            border: 1px solid #ccc;
+            border: 1px solid #e2e8f0;
             font-size: 14px;
-            width: 100%
+            width: 100%;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            ring: 2px solid var(--primary-light);
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
         }
 
         .card {
-            background: white;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
-            transition: .2s
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f1f5f9;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .12)
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: #e2e8f0;
+        }
+
+        .card i {
+            font-size: 24px;
+            color: var(--primary-light);
+            margin-bottom: 16px;
         }
 
         .card h3 {
-            margin-top: 0;
-            color: #1e40af
+            margin: 0 0 8px 0;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 600;
         }
 
         .card p {
             font-size: 14px;
-            color: #555
+            color: var(--text-light);
+            margin: 0 0 20px 0;
+            flex-grow: 1;
         }
 
         .btn {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 10px 16px;
-            background: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background: var(--primary-light);
             color: white;
             text-decoration: none;
             border-radius: 8px;
             font-size: 14px;
+            font-weight: 500;
             border: none;
-            cursor: pointer
+            cursor: pointer;
+            transition: all 0.2s;
+            gap: 8px;
         }
 
         .btn:hover {
-            background: #1d4ed8
+            background: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
         }
 
         footer {
             text-align: center;
-            padding: 15px;
-            font-size: 13px;
-            color: #666
+            padding: 40px 20px;
+            font-size: 14px;
+            color: var(--text-light);
+            border-top: 1px solid #e2e8f0;
+            margin-top: 40px;
         }
 
         .top-btn {
@@ -137,18 +198,29 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, .5);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
             align-items: center;
-            justify-content: center
+            justify-content: center;
+            z-index: 1000;
         }
 
         .box {
             background: white;
-            padding: 25px;
-            border-radius: 12px;
-            width: 320px;
+            padding: 32px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
             max-height: 90vh;
-            overflow: auto
+            overflow: auto;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .box h3 {
+            margin: 0 0 20px 0;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 700;
         }
 
         .dashboard {
@@ -213,80 +285,95 @@
 
         <div class="grid" id="grid">
             <div class="card" data-category="portal">
+                <i class="fas fa-file-alt"></i>
                 <h3>Main Service Portal</h3>
                 <p>Certificates & documents</p><a class="btn" target="_blank"
                     href="https://aaplesarkar.mahaonline.gov.in">Open</a>
             </div>
             <div class="card" data-category="education">
+                <i class="fas fa-graduation-cap"></i>
                 <h3>Marksheets</h3>
                 <p>Verify SSC/HSC</p><a class="btn" target="_blank"
                     href="https://www.boardmarksheet.maharashtra.gov.in/emarksheet/">Open</a>
             </div>
             <div class="card" data-category="land">
+                <i class="fas fa-map-marked-alt"></i>
                 <h3>Land Records</h3>
                 <p>7/12 extract</p><a class="btn" target="_blank" href="https://bhulekh.mahabhumi.gov.in">Open</a>
             </div>
             <div class="card" data-category="portal">
+                <i class="fas fa-id-card"></i>
                 <h3>Aadhaar</h3>
                 <p>UIDAI services</p><a class="btn" target="_blank" href="https://uidai.gov.in">Open</a>
             </div>
             <div class="card" data-category="portal">
+                <i class="fas fa-car"></i>
                 <h3>Parivahan</h3>
                 <p>Licence & vehicle</p><a class="btn" target="_blank" href="https://parivahan.gov.in">Open</a>
             </div>
             <div class="card" data-category="portal">
+                <i class="fas fa-piggy-bank"></i>
                 <h3>EPFO</h3>
                 <p>PF services</p><a class="btn" target="_blank" href="https://www.epfindia.gov.in">Open</a>
             </div>
             <div class="card" data-category="scheme">
+                <i class="fas fa-wheat-awn"></i>
                 <h3>Maha Food</h3>
                 <p>Ration card services</p>
                 <a class="btn" target="_blank" href="https://mahafood.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="portal">
+                <i class="fas fa-bolt"></i>
                 <h3>MahaVitaran</h3>
                 <p>Electricity bill & connection</p>
                 <a class="btn" target="_blank" href="https://www.mahadiscom.in">Open</a>
             </div>
 
             <div class="card" data-category="portal">
+                <i class="fas fa-info-circle"></i>
                 <h3>RTI Maharashtra</h3>
                 <p>File RTI online</p>
                 <a class="btn" target="_blank" href="https://rtionline.maharashtra.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="portal">
+                <i class="fas fa-shield-alt"></i>
                 <h3>Maharashtra Police</h3>
                 <p>Complaints & verification</p>
                 <a class="btn" target="_blank" href="https://www.mahapolice.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="education">
+                <i class="fas fa-university"></i>
                 <h3>MPSC</h3>
                 <p>Government job exams</p>
                 <a class="btn" target="_blank" href="https://mpsc.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="land">
+                <i class="fas fa-stamp"></i>
                 <h3>Registration & Stamps</h3>
                 <p>Property registration</p>
                 <a class="btn" target="_blank" href="https://igrmaharashtra.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="portal">
+                <i class="fas fa-check-to-slot"></i>
                 <h3>Election Commission</h3>
                 <p>Voter ID services</p>
                 <a class="btn" target="_blank" href="https://voterportal.eci.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="portal">
+                <i class="fas fa-city"></i>
                 <h3>BMC Mumbai</h3>
                 <p>Municipal services</p>
                 <a class="btn" target="_blank" href="https://portal.mcgm.gov.in">Open</a>
             </div>
 
             <div class="card" data-category="portal">
+                <i class="fas fa-landmark"></i>
                 <h3>India Govt Portal</h3>
                 <p>All central services</p>
                 <a class="btn" target="_blank" href="https://www.india.gov.in">Open</a>
@@ -434,7 +521,7 @@
                 let div = document.createElement('div');
                 div.className = 'card';
                 div.dataset.category = c;
-                div.innerHTML = `<h3>${t}</h3><p>User added</p><a class="btn" target="_blank" href="${l}">Open</a>`;
+                div.innerHTML = `<i class="fas fa-external-link-alt"></i><h3>${t}</h3><p>User added</p><a class="btn" target="_blank" href="${l}">Open</a>`;
 
                 document.getElementById('grid').appendChild(div);
                 closeAdmin();
